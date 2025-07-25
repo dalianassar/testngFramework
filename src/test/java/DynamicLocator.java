@@ -1,6 +1,9 @@
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.interactions.Actions;
 import org.testng.annotations.Test;
+
 
 public class DynamicLocator {
     WebDriver driver;
@@ -10,8 +13,16 @@ public class DynamicLocator {
         driver = new EdgeDriver();
         driver.manage().window().maximize();
         driver.get("https://jqueryui.com/");
-        driver.findElement();
+        new Actions(driver).moveToElement(driver.findElement(By.xpath("(//li[@class=\"dropdown\"]/a)[4]")))
+                .perform();
+        chooseOptions("jQuery Team");////a[.='join']
+        //categaory function
+        // Sub catageory
+    }
 
+
+    public void chooseOptions(String options) {
+        driver.findElement(By.xpath("//a[.='" + options + "']")).click();
 
     }
 }
